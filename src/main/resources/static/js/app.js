@@ -158,6 +158,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 5000);
   });
 
+  // 8. PWA del panel administrador: registro de Service Worker y botón de instalación
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  let deferredInstallPrompt = null;
+  const installButtons = document.querySelectorAll('[data-pwa-install]');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+
+  if (!isStandalone && installButtons.length > 0) {
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButtons.forEach((btn) => {
+        btn.hidden = false;
+      });
+    });
+
+    installButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          installButtons.forEach((b) => { b.hidden = true; });
+        }
+        deferredInstallPrompt = null;
+      });
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installButtons.forEach((btn) => {
+        btn.hidden = true;
+      });
+    });
+  }
+
   /**
    * Sincroniza la vista previa de la foto con el campo oculto "imagen".
    * @param {HTMLFormElement} form Formulario que contiene el bloque de imagen

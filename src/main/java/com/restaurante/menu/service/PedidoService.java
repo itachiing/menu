@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.restaurante.menu.config.ImpresoraTermicaConfig;
 import com.restaurante.menu.dto.NuevoPedidoRequest;
 import com.restaurante.menu.dto.PedidoCompleto;
 import com.restaurante.menu.repository.PedidoRepository;
@@ -16,13 +17,17 @@ import com.restaurante.menu.repository.PedidoRepository;
 public class PedidoService {
 
 	private final PedidoRepository pedidoRepository;
+	private final ImpresoraTermicaService impresoraTermica;
 
-	public PedidoService(PedidoRepository pedidoRepository) {
+	public PedidoService(PedidoRepository pedidoRepository, ImpresoraTermicaService impresoraTermica) {
 		this.pedidoRepository = pedidoRepository;
+		this.impresoraTermica = impresoraTermica;
 	}
 
 	public PedidoCompleto crear(NuevoPedidoRequest solicitud) {
-		return pedidoRepository.crear(solicitud);
+		PedidoCompleto pedido = pedidoRepository.crear(solicitud);
+		impresoraTermica.imprimirPedido(pedido);
+		return pedido;
 	}
 
 	/** Pedidos que el personal todavía debe atender (recibidos, en preparación o listos). */

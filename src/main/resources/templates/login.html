@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <th:block th:replace="~{fragments :: pwa-meta}"></th:block>
   <title>Acceso de Equipo | Asados al Carbón</title>
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
@@ -64,6 +65,10 @@
           <span class="muted">¿No tienes cuenta? </span>
           <a th:href="@{/registro}" class="auth-link">Regístrate aquí</a>
         </div>
+
+        <button type="button" class="button button-secondary button-wide pwa-install-login" data-pwa-install hidden>
+          Instalar app en este celular
+        </button>
 
         <a class="back-link" th:href="@{/menu}">← Volver al menú de clientes</a>
       </div>

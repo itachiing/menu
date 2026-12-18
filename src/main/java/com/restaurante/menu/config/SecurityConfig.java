@@ -36,12 +36,10 @@ public class SecurityConfig {
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/", "/login", "/registro", "/css/**", "/js/**", "/images/**", "/uploads/**", "/menu", "/api/menu",
-						"/api/mesas/codigo/**")
+				.requestMatchers("/", "/login", "/registro", "/css/**", "/js/**", "/images/**", "/uploads/**",
+						"/icons/**", "/manifest.json", "/sw.js", "/menu", "/api/menu", "/api/mesas/codigo/**")
 				.permitAll()
-				.requestMatchers(HttpMethod.POST, "/api/pedidos", "/api/chatbot/mensaje")
-				.permitAll()
-				.requestMatchers(HttpMethod.DELETE, "/api/chatbot/historial")
+				.requestMatchers(HttpMethod.POST, "/api/pedidos")
 				.permitAll()
 				.requestMatchers("/admin/pedidos/**", "/api/pedidos/**")
 				.hasAnyRole("ADMIN", "COCINA", "MESERO")

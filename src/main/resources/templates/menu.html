@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12100d">
   <title>Menú Digital | Asados al Carbón</title>
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,9 +164,6 @@
       </button>
     </div>
   </aside>
-
-  <!-- Asistente Virtual Chatbot -->
-  <div th:replace="~{fragments :: chatbot}"></div>
 
   <!-- Modal del Carrito y Envío a WhatsApp -->
   <div id="cartModal" class="modal-backdrop" style="display: none;">
@@ -684,7 +682,5 @@
       document.body.style.overflow = '';
     }
   </script>
-  <!-- Chatbot Asistente Virtual JS -->
-  <script th:src="@{/js/chatbot.js}"></script>
 </body>
 </html>

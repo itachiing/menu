@@ -41,3 +41,8 @@ out/
 .env
 *.env
 .env.*
+
+### Archivos generados en ejecución local ###
+logs/
+tickets/
+bootrun.log

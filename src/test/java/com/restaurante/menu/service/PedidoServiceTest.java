@@ -17,6 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.restaurante.menu.dto.NuevoPedidoRequest;
 import com.restaurante.menu.dto.PedidoCompleto;
 import com.restaurante.menu.entity.Pedido;
 import com.restaurante.menu.repository.PedidoRepository;
@@ -27,8 +28,23 @@ class PedidoServiceTest {
 	@Mock
 	private PedidoRepository pedidoRepository;
 
+	@Mock
+	private ImpresoraTermicaService impresoraTermica;
+
 	@InjectMocks
 	private PedidoService pedidoService;
+
+	@Test
+	void creaUnPedidoEImprimeTicket() {
+		NuevoPedidoRequest solicitud = new NuevoPedidoRequest("MESA", "3", "Cliente", "3001234567", null, null, List.of());
+		PedidoCompleto pedido = pedidoCompleto();
+		when(pedidoRepository.crear(solicitud)).thenReturn(pedido);
+
+		PedidoCompleto creado = pedidoService.crear(solicitud);
+
+		assertSame(pedido, creado);
+		verify(impresoraTermica).imprimirPedido(pedido);
+	}
 
 	@Test
 	void devuelveElPedidoCompleto() {

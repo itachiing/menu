@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <th:block th:replace="~{fragments :: pwa-meta}"></th:block>
   <title>Pedidos en Vivo | Asados al Carbón</title>
   <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
@@ -117,5 +118,14 @@
     </main>
   </div>
   <script th:src="@{/js/app.js}" defer></script>
+  <script>
+    // Actualiza la lista de pedidos cada 20 s cuando el dueño consulta desde el celular
+    setInterval(() => {
+      const activo = document.activeElement;
+      if (!activo || (activo.tagName !== 'SELECT' && activo.tagName !== 'INPUT')) {
+        window.location.reload();
+      }
+    }, 20000);
+  </script>
 </body>
 </html>
